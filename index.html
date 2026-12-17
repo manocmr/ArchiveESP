@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archives de l'ESP</title>
+<meta name="description" content="Cours, TD, TP, devoirs et examens de l'École Supérieure Polytechnique, classés par filière, semestre et matière.">
+<meta name="theme-color" content="#2e7d32">
+<meta property="og:title" content="Archives de l'ESP">
+<meta property="og:description" content="Tous les cours, TD, TP et archives d'examens des filières de l'ESP, au même endroit.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Navigation">
+    <a class="brand" href="#"><img src="logo.png" alt="" width="46" height="46"><span class="bt"><b>ESP · Archives</b><span>École Supérieure Polytechnique</span></span></a>
+    <div class="who" id="who"></div>
+  </nav>
+  <p class="note" id="note" hidden></p>
+</div>
+<div id="app"><noscript><div class="wrap"><p class="note">Ce site a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur.</p></div></noscript></div>
+<footer>
+  <div class="wrap">École Supérieure Polytechnique. Fait par des étudiants, pour des étudiants.
+    Un document inapproprié ? <a id="contact" href="#" hidden>Signaler un problème</a><span id="contactTxt">Préviens les administrateurs du site.</span></div>
+</footer>
+
+<dialog id="dlgLogin" aria-labelledby="loginTitle">
+  <form id="loginForm" novalidate>
+    <h2 id="loginTitle">Connexion</h2>
+    <div id="stepEmail">
+      <p>Entre ton adresse e-mail de l'ESP. Tu recevras un code à usage unique, sans mot de passe.</p>
+      <label for="email">Adresse e-mail ESP
+        <input id="email" type="email" required autocomplete="email" placeholder="prenom.nom@esp.mr">
+      </label>
+    </div>
+    <div id="stepCode" hidden>
+      <p>Un e-mail a été envoyé à <b id="codeTo"></b>. Entre le code qu'il contient. Pense à regarder dans les courriers indésirables.</p>
+      <label for="code">Code de connexion
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="123456">
+      </label>
+      <button class="link" id="loginBack" type="button">Changer d'adresse ou renvoyer un code</button>
+    </div>
+    <div class="msg" id="loginMsg" hidden></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-close="dlgLogin">Fermer</button>
+      <button class="btn" type="submit" id="loginSend">Recevoir le code</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="dlgAdd" aria-labelledby="addTitle">
+  <form id="addForm">
+    <h2 id="addTitle">Ajouter un document</h2>
+    <p>Choisis la matière et la rubrique, puis envoie ton fichier.</p>
+    <label for="f-course">Matière <select id="f-course" required></select></label>
+    <div class="two">
+      <label for="f-cat">Rubrique <select id="f-cat" required></select></label>
+      <label for="f-year">Année <select id="f-year" required></select></label>
+    </div>
+    <label for="f-title">Titre <input id="f-title" type="text" required minlength="3" maxlength="140" placeholder="Ex. TD 3 : corrigé, DS 2024, Examen final"></label>
+    <label for="f-name">Ton nom <small>(facultatif)</small><input id="f-name" type="text" maxlength="60" placeholder="Prénom N."></label>
+    <label for="f-file">Fichier <small id="fileHelp"></small><input id="f-file" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt,.png,.jpg,.jpeg"></label>
+    <div class="msg" id="addMsg" hidden></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" data-close="dlgAdd">Annuler</button>
+      <button class="btn" type="submit" id="addSend">Envoyer</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="vendor/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
