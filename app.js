@@ -1,7 +1,7 @@
 /* ===== Réglages : à remplir une fois (voir LISEZ-MOI.md) ===== */
 const CONFIG={
-  SUPABASE_URL:"",        // ex. https://abcdxyz.supabase.co
-  SUPABASE_ANON_KEY:"",   // clé "anon public" de Supabase (elle peut être publique)
+  SUPABASE_URL:"https://ifqiyihjrbhuctwtgsqw.supabase.co",
+  SUPABASE_ANON_KEY:"sb_publishable_sEfW4sp3arbHkhuSAjsFZg_7nIOsJbW",
   ALLOWED_DOMAIN:"esp.mr",
   MAX_MB:25,
   CONTACT_EMAIL:""        // e-mail des administrateurs, pour « Signaler un problème » (facultatif)
